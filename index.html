@@ -43,17 +43,33 @@ function getComputerChoice(shoot) {
     "use strict"
     let answer = "";
     switch(shoot) {
-        case 1: answer = "Rock, Paper, Scissor, SHOOT!... Rock!";
+        case 1: answer = "ROCK!";
         break;
-        case 2: answer = "Rock, Paper, Scissor, SHOOT!... Paper!";
+        case 2: answer = "PAPER!";
         break;
-        case 3: answer = "Rock, Paper, Scissor, SHOOT!... Scissor!";
+        case 3: answer = "SCISSOR!";
         break;
     }
     return answer;
-}
 
-console.log(getComputerChoice(randomNum));
+}
+    setTimeout(() => {
+    console.log("Rock,");
+    }, 1000);
+    setTimeout(() => {
+    console.log("Paper,");
+    }, 2000);
+    setTimeout(() => {
+    console.log("Scissor,");
+    }, 3000);
+    setTimeout(() => {
+    console.log("Shoot!...")
+    }, 4000);
+    setTimeout(() => {
+    console.log(getComputerChoice(randomNum));
+    }, 6000);
+
+   /* console.log(getComputerChoice(randomNum)); */
 
     </script>
 </body>
