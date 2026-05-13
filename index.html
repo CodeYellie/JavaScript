@@ -2,44 +2,116 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
+
+    <h1> Let's see if we can get this JS exercise working!</h1>
+    <p> Once you press the button you will start playing Rock, Paper, Scissors with a machine, please make sure to pick one of the 3 as otherwise the game won't work properly. </p>
+
+    <button onclick="playRound()">First to 3 points wins!</button>
+
     <script>
-/* 
-ALL OF THIS IS EARLIER EXERCISES THAT I WANT TO SAFE BUT DONT WAT TO SEE
-function add7(number){
-    return number + 7;
-}
-console.log(add7(10))
+    let humanScore = 0;
+    let computerScore = 0;
+    const answer = ["Rock", "Paper", "Scissors"];
+    let humanChoice;
+    let computerChoice = answer[Math.floor(Math.random() * answer.length)];
 
-function multiply(num1, num2){
-    return num1 * num2;
-}
-console.log(multiply(2,3))
+    function getHumanChoice() {
+        humanChoice = prompt("Rock, Paper or Scissors?");
+    }
 
-function capitalize(text){
-    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-}
-console.log(capitalize("i love CATs"));
+    function getComputerChoice() {
+        computerChoice = answer[Math.floor(Math.random() * answer.length)];
+    }
+
+    function playRound() {
+        getHumanChoice();
+        getComputerChoice();
+
+        const whoWins = { 
+            "Rock": "Scissors",
+            "Paper": "Rock",
+            "Scissors": "Paper"
+        };
+
+        console.log("You have chosen " + humanChoice);
+
+        setTimeout(function() {
+            console.log("The computer has chosen " + computerChoice);
+        }, 1000);
+
+        setTimeout(function() {
+            if (humanChoice === computerChoice) {
+                console.log("Draw! You both picked " + humanChoice + ", sadly no points for either of you.");
+            } else if (whoWins[humanChoice] === computerChoice) {
+                console.log("Win! " + humanChoice + " wins from " + computerChoice + ", goodjob! You get a point");
+                humanScore++;
+            } else {
+                console.log("Lose... " + humanChoice + " loses from " + computerChoice + ", better luck next time. The computer gets a point");
+                computerScore++
+            }
+        }, 2000);
+
+        setTimeout(function() {
+            console.log("You now have " + humanScore + " points");
+            console.log("The computer now has " + computerScore + " points");
+            if (humanScore === 3) {
+                console.log("Congratulations! You have won the game, you are the first to get to 3 points.");
+                console.log("Since there is a winner the console will be cleared for the next game, I hope you have a nice day! Or if you're not done playing yet.. Goodluck!");
+                setTimeout(function() {
+                    console.clear();
+                    humanScore = 0;
+                    computerScore = 0;
+                }, 10000);
+            }
+            else if (computerScore === 3) {
+                console.log("Fatality... You have lost the game, the computer is the first to get to 3 points.");
+                console.log("Since there is a winner the console will be cleared for the next game, I hope you have a nice day! Or if you're not done playing yet.. Goodluck!");
+                setTimeout(function() {
+                    console.clear();
+                    humanScore = 0;
+                    computerScore = 0;
+                }, 10000);
+            }
+            else {
+                console.log("Neither of you has won yet.. Keep it up!")
+            }
+        }, 3000);
+    };
+
+/* function getHumanChoice() {
+    const humanChoice = prompt("Your pick; Rock, Paper or Scissors?");
+    computerChoice = answer[Math.floor(Math.random() * answer.length)];
+    getComputerChoice();
     
+    function getComputerChoice() {
+        const whoWins = { 
+            "Rock": "Scissors",
+            "Paper": "Rock",
+            "Scissors": "Paper"
+        };
+    console.log("The computer has chosen " + computerChoice);
+    if (humanChoice === computerChoice) {
+        console.log("Draw! You both picked " + humanChoice + ", sadly no points for either of you.");
+    } else if (whoWins[humanChoice] === computerChoice) {
+        console.log("Win! " + humanChoice + " wins from " + computerChoice + ", goodjob! You get a point");
+        humanScore++
+    } else {
+        console.log("Lose... " + humanChoice + " loses from " + computerChoice + ", better luck next time. The computer gets a point");
+        computerScore++
+    }
 
-
-function lastLetter(text1) {
-    return text1.at(-1);
+    console.log("You now have " + humanScore + " points");
+    console.log("The computer now has " + computerScore + " points");
 }
-console.log(lastLetter("word")); */
+} */
 
-/*
-call the function
-function creates random number
-random number is assigned to a certain return (rock, paper or scissors)
-*/
 
-const randomNum = Math.floor(Math.random() * (3 - 1 + 1)) + 1;
 
-function getComputerChoice(shoot) {
+/* function getComputerChoice(shoot) {
     "use strict"
     let answer = "";
     switch(shoot) {
@@ -67,7 +139,7 @@ function getComputerChoice(shoot) {
     }, 4000);
     setTimeout(() => {
     console.log(getComputerChoice(randomNum));
-    }, 6000);
+    }, 6000); */
 
    /* console.log(getComputerChoice(randomNum)); */
 
