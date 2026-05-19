@@ -143,6 +143,39 @@
 
    /* console.log(getComputerChoice(randomNum)); */
 
+function sumOfTripledEvens(array) {
+  let sum = 0;
+  for (let i = 0; i < array.length; i++) {
+    if (array[i] % 2 === 0) {
+      const tripleEvenNumber = array[i] * 3;
+      sum += tripleEvenNumber;
+    }
+  }
+  return sum;
+};
+
+console.log(sumOfTripledEvens([1, 2, 3, 4,]))
+
+const arr = [1, 2, 3, 4, ];
+
+function tripleEvensFilter(num) {
+    return num % 2 === 0;
+}
+const evenNumbers = arr.filter(tripleEvensFilter);
+console.log(evenNumbers);
+
+function timesThree(even) {
+    return even * 3;
+}
+
+const mappedFilter = evenNumbers.map(timesThree);
+
+const solution = mappedFilter.reduce((even, currentItem) => {
+    return even + currentItem;
+}, 0)
+
+console.log(solution);
+
     </script>
 </body>
 </html>
